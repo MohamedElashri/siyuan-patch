@@ -148,7 +148,7 @@ jobs:
 
       - name: Set up Go
         id: setup_go
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: ${{ github.workspace }}/siyuan-note/siyuan/kernel/go.mod
           # Desktop jobs share setup-go's default cache key and can save it first.
