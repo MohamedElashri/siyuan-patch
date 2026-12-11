@@ -9,10 +9,6 @@ on:
       packageManager:
         description: "pnpm@x.x.x (optional, auto-detected)"
         required: false
-      publish:
-        description: "Upload the IPA to the GitHub release"
-        type: boolean
-        default: true
 
 permissions:
   contents: write
@@ -33,13 +29,11 @@ jobs:
           path: siyuan-note
 
       - name: clone origin and apply patches
-        env:
-          VERSION: ${{ inputs.version }}
         run: |
           mkdir -p ${{ github.workspace }}/go
           cd ${{ github.workspace }}/siyuan-note/
 
-          git clone --branch "$VERSION" --depth=1 https://github.com/siyuan-note/siyuan.git
+          git clone --branch ${{ github.event.inputs.version }} --depth=1 https://github.com/siyuan-note/siyuan.git
           cd siyuan
 
           git apply ${{ github.workspace }}/siyuan-note/patches/siyuan/disable-update.patch
@@ -48,36 +42,62 @@ jobs:
 
           cd ..
 
-          git clone --no-checkout --single-branch https://github.com/siyuan-note/siyuan-ios.git
+          git clone --depth=1 https://github.com/siyuan-note/siyuan-ios.git
           cd siyuan-ios
-
-          # The iOS repository has no release tags. Use the commit that first set this version.
-          project=siyuan-ios.xcodeproj/project.pbxproj
-          marketing_version="MARKETING_VERSION = ${VERSION#v};"
-          revision=$(git log --first-parent --reverse --format=%H -S "$marketing_version" HEAD -- "$project" | sed -n '1p')
-          if [ -z "$revision" ] || ! git grep -Fq "$marketing_version" "$revision" -- "$project"; then
-            echo "Upstream siyuan-ios has no matching source commit for $VERSION." >&2
-            exit 1
-          fi
-          git checkout --detach "$revision"
 
           git apply --ignore-whitespace ${{ github.workspace }}/siyuan-note/patches/siyuan-ios/build-failed.patch || true
           git apply ${{ github.workspace }}/siyuan-note/patches/siyuan-ios/text-menu-availability.patch
 
+          sed -i '' 's/MARKETING_VERSION =\(.*\)/MARKETING_VERSION = ${{ github.event.inputs.version }};/g' siyuan-ios.xcodeproj/project.pbxproj
           sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com\.ld246\.siyuan\.ShorthandShare;/PRODUCT_BUNDLE_IDENTIFIER = com.ld246.siyuan.debug.ShorthandShare;/g' siyuan-ios.xcodeproj/project.pbxproj
           sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com\.ld246\.siyuan;/PRODUCT_BUNDLE_IDENTIFIER = com.ld246.siyuan.debug;/g' siyuan-ios.xcodeproj/project.pbxproj
           git status
           git diff
 
-      - name: Prepare the vendored ONNX Runtime Swift package
-        working-directory: ${{ github.workspace }}/siyuan-note/siyuan-ios
-        run: python3 ../.github/scripts/prepare-ios-onnxruntime.py
-
-      - name: Resolve iOS Swift packages
+      - name: Restore the pinned ONNX Runtime Swift package
         working-directory: ${{ github.workspace }}/siyuan-note/siyuan-ios
         run: |
-          xcodebuild -resolvePackageDependencies -workspace ./siyuan-ios.xcodeproj/project.xcworkspace \
-            -scheme siyuan-ios -sdk iphoneos -derivedDataPath ../siyuan-ios-out
+          pinned_revision=b7fb7f7dea8a2469e6335d95a61b8f36d0dc83b2
+          package_resolved=siyuan-ios.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          # Only substitute the package revision that matches our mirrored frameworks.
+          if [ ! -f "$package_resolved" ] || ! grep -Fq "$pinned_revision" "$package_resolved"; then
+            exit 0
+          fi
+
+          git apply ../patches/siyuan-ios/onnxruntime-local-package.patch
+          # The mirror carries the exact revision from the upstream Package.resolved.
+          git clone --depth=1 --branch 1.24.2 \
+            https://github.com/dominionapps/onnxruntime-swift-package-manager.git
+          revision=$(git -C onnxruntime-swift-package-manager rev-parse HEAD)
+          if [ "$revision" != "$pinned_revision" ]; then
+            echo "Unexpected ONNX Runtime Swift package revision: $revision" >&2
+            exit 1
+          fi
+
+          # The ONNX Runtime pod CDN is unavailable. Use the same release versions from NuGet.
+          cd onnxruntime-swift-package-manager
+          mkdir -p ci-artifacts
+          package_file=$(mktemp)
+          trap 'rm -f "$package_file"' EXIT
+
+          fetch_framework() {
+            local package=$1 version=$2 framework=$3 sha256=$4
+            local archive="ci-artifacts/${framework}.xcframework.zip"
+            curl --fail --silent --show-error --location --retry 3 --max-time 300 \
+              "https://api.nuget.org/v3-flatcontainer/$package/$version/$package.$version.nupkg" \
+              --output "$package_file"
+            unzip -p "$package_file" "runtimes/ios/native/${framework}.xcframework.zip" > "$archive"
+            printf '%s  %s\n' "$sha256" "$archive" | shasum -a 256 --check
+          }
+
+          fetch_framework microsoft.ml.onnxruntime 1.24.2 onnxruntime \
+            a161fe8628ed3bf8d97915bd34063fe115f58a1b9b0f4f0baec78c62487ac3ee
+          fetch_framework microsoft.ml.onnxruntime.extensions 0.13.0 onnxruntime_extensions \
+            aaeac57ee5df8a945fdb2522640acc9e1e7fd89907d45094e9371a0e70c5ea42
+
+          # SwiftPM resolves these paths relative to the pinned Package.swift.
+          echo 'ORT_POD_LOCAL_PATH=ci-artifacts/onnxruntime.xcframework.zip' >> "$GITHUB_ENV"
+          echo 'ORT_EXTENSIONS_POD_LOCAL_PATH=ci-artifacts/onnxruntime_extensions.xcframework.zip' >> "$GITHUB_ENV"
 
       - name: Generate app icon from logo.icon
         working-directory: ${{ github.workspace }}/siyuan-note/siyuan-ios
@@ -215,7 +235,6 @@ jobs:
           mv Payload.zip siyuan.ipa
 
       - uses: joutvhu/get-release@v1.0.4
-        if: inputs.publish
         id: get_current_release
         with:
           tag_name: ${{ github.event.inputs.version }}
@@ -223,7 +242,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload ios.ipa
-        if: inputs.publish
         uses: shogo82148/actions-upload-release-asset@v1.10.6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -236,7 +254,6 @@ jobs:
 
   update-readme:
     name: Update README with version
-    if: inputs.publish
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -273,7 +290,6 @@ jobs:
 
   checksums:
     name: Update release checksums
-    if: inputs.publish
     needs: build
     uses: ./.github/workflows/release-checksums.yml
     with:
