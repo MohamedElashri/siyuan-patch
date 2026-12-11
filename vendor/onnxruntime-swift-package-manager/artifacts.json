@@ -1,0 +1,10 @@
+{
+  "b7fb7f7dea8a2469e6335d95a61b8f36d0dc83b2": {
+    "source": "1.24.2",
+    "download_url": "https://github.com/MohamedElashri/siyuan-patch/releases/download/ios-onnxruntime-1.24.2-extensions-0.13.0",
+    "sha256": {
+      "onnxruntime.xcframework.zip": "a161fe8628ed3bf8d97915bd34063fe115f58a1b9b0f4f0baec78c62487ac3ee",
+      "onnxruntime_extensions.xcframework.zip": "aaeac57ee5df8a945fdb2522640acc9e1e7fd89907d45094e9371a0e70c5ea42"
+    }
+  }
+}
