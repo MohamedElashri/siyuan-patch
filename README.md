@@ -18,27 +18,27 @@ Choose the package format for your distribution and architecture:
 
 | Package format | x86_64 | ARM64 |
 | --- | --- | --- |
-| Portable tarball | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-linux.tar.gz) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-linux-arm64.tar.gz) |
+| Portable tarball | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-linux.tar.gz) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-linux-arm64.tar.gz) |
 | AppImage | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-x86_64.AppImage) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-aarch64.AppImage) |
-| Debian / Ubuntu (`.deb`) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-amd64.deb) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-arm64.deb) |
-| Fedora / RHEL (`.rpm`) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-linux.rpm) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-linux-arm64.rpm) |
-| Arch Linux (`.pkg.tar.zst`) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-archlinux-x86_64.pkg.tar.zst) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-archlinux-aarch64.pkg.tar.zst) |
+| Debian / Ubuntu (`.deb`) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-amd64.deb) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-arm64.deb) |
+| Fedora / RHEL (`.rpm`) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-linux.rpm) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-linux-arm64.rpm) |
+| Arch Linux (`.pkg.tar.zst`) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-archlinux-x86_64.pkg.tar.zst) | [Download](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-archlinux-aarch64.pkg.tar.zst) |
 
 #### Windows and macOS
 
 | Platform | Architecture | Download |
 | --- | --- | --- |
-| Windows | x86_64 | [Installer](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-win.exe) |
-| Windows | ARM64 | [Installer](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-win-arm64.exe) |
-| macOS | Intel | [DMG](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-mac.dmg) |
-| macOS | Apple Silicon | [DMG](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-mac-arm64.dmg) |
+| Windows | x86_64 | [Installer](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-win.exe) |
+| Windows | ARM64 | [Installer](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-win-arm64.exe) |
+| macOS | Intel | [DMG](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-mac.dmg) |
+| macOS | Apple Silicon | [DMG](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-mac-arm64.dmg) |
 
 ### Mobile
 
 | Platform | Architecture | Download |
 | --- | --- | --- |
-| Android | ARM64 | [APK](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-android-arm64.apk) |
-| iOS | ARM64 | [IPA](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.0-ios.ipa) |
+| Android | ARM64 | [APK](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-android-arm64.apk) |
+| iOS | ARM64 | [IPA](https://github.com/MohamedElashri/siyuan-patch/releases/latest/download/siyuan-v3.9.1-ios.ipa) |
 
 ### Docker
 
