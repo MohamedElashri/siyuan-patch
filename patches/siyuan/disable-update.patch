@@ -41,18 +41,16 @@ index 593e289..cece4fb 100644
  	}
  
 diff --git a/kernel/model/updater.go b/kernel/model/updater.go
-index fa527ee..1e146b6 100644
+index f778f86..b0e5905 100644
 --- a/kernel/model/updater.go
 +++ b/kernel/model/updater.go
-@@ -20,6 +20,7 @@ import (
- 	"github.com/88250/gulu"
- 	"github.com/imroc/req/v3"
+@@ -21,4 +21,5 @@ import (
  	"github.com/siyuan-note/logging"
 +	"github.com/siyuan-note/siyuan/kernel/conf"
  	"github.com/siyuan-note/siyuan/kernel/util"
  	"golang.org/x/mod/semver"
  )
-@@ -383,7 +384,11 @@ func skipNewVerInstallPkg() bool {
+@@ -351,7 +352,11 @@ func skipNewVerInstallPkg() bool {
  		}
  	}
  

@@ -1,11 +1,8 @@
 diff --git a/kernel/conf/appearance.go b/kernel/conf/appearance.go
-index ba9ece8..21945b2 100644
+index 1f34e90..1222f9e 100644
 --- a/kernel/conf/appearance.go
 +++ b/kernel/conf/appearance.go
-@@ -91,7 +91,7 @@ func NewAppearanceForContainer(mobile bool) *Appearance {
- 		CodeBlockThemeLight:   "github",
- 		CodeBlockThemeDark:    "base16/dracula",
- 		Lang:                  "en",
+@@ -100,4 +100,4 @@ func NewAppearanceForContainer(mobile bool) *Appearance {
 -		CloseButtonBehavior:   0,
 +		CloseButtonBehavior:   1,
  		HideToolbar:           true,
